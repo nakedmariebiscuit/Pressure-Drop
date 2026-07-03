@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pressure Drop - Calming Water Simulation</title>
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="src/css/styles.css">
+</head>
+<body>
+    <!-- Main App Container -->
+    <div id="pressure-drop-container" class="app-container">
+        <!-- Background Gradient Layer -->
+        <div class="background-gradient"></div>
+        
+        <!-- Canvas for the water and ripple simulation -->
+        <canvas id="water-canvas"></canvas>
+
+        <!-- Visual Droplet that grows and falls -->
+        <div id="visual-droplet" class="droplet hidden"></div>
+
+        <!-- UI Overlay for Soundboard and Settings -->
+        <div class="ui-overlay">
+            <div class="settings-panel">
+                <!-- Soundboard Section -->
+                <div class="control-section">
+                    <h3>Soundboard</h3>
+                    <div class="control-item">
+                        <label for="master-volume">Master</label>
+                        <input type="range" id="master-volume" min="0" max="100" value="50">
+                    </div>
+                    <div class="control-item">
+                        <label for="ambience-volume">Ambience</label>
+                        <input type="range" id="ambience-volume" min="0" max="100" value="40">
+                    </div>
+                    <div class="control-item">
+                        <label for="droplet-volume">Droplets</label>
+                        <input type="range" id="droplet-volume" min="0" max="100" value="70">
+                    </div>
+                    <div class="control-item">
+                        <label for="drag-volume">Drag</label>
+                        <input type="range" id="drag-volume" min="0" max="100" value="30">
+                    </div>
+                    <button id="sound-toggle" class="control-btn">🔈 Mute All</button>
+                </div>
+
+                <!-- Physics Section -->
+                <div class="control-section">
+                    <h3>Simulation</h3>
+                    <div class="control-item">
+                        <label for="ripple-speed">Ripple Speed</label>
+                        <input type="range" id="ripple-speed" min="1" max="10" value="5">
+                    </div>
+                    <div class="control-item">
+                        <label for="ripple-width">Ripple Width</label>
+                        <input type="range" id="ripple-width" min="1" max="10" value="5">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Subtle Tutorial Text -->
+        <div class="tutorial-overlay">
+            <p id="tutorial-text">Click to drop water. Drag to make waves. Hold, then release, for a deeper ripple.</p>
+        </div>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="src/js/ripple-engine.js"></script>
+    <script src="src/js/audio-controller.js"></script>
+    <script src="src/js/ui-controller.js"></script>
+    <script src="src/js/app.js"></script>
+</body>
+</html>
